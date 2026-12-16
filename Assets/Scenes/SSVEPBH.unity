@@ -625,6 +625,9 @@ MonoBehaviour:
         m_CallState: 2
   speed: 1.5
   startPosition: {x: 0, y: 0, z: 0}
+  authoritative: 1
+  isClone: 0
+  netId: 0
 --- !u!58 &126455408
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -1094,7 +1097,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8567568275130859526, guid: 33bcc5acd2bf5c546b8147223e4d9b5a, type: 3}
       propertyPath: confidenceThreshold
-      value: 0.95
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 8567568275130859526, guid: 33bcc5acd2bf5c546b8147223e4d9b5a, type: 3}
       propertyPath: Controllers.Array.size
@@ -1850,15 +1853,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3354605697542811248, guid: eb7b63cb7604e884897c7ace1a02e5bc, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 3354605697542811248, guid: eb7b63cb7604e884897c7ace1a02e5bc, type: 3}
       propertyPath: m_LocalScale.y
-      value: 2.75
+      value: 1.9250002
       objectReference: {fileID: 0}
     - target: {fileID: 3354605697542811248, guid: eb7b63cb7604e884897c7ace1a02e5bc, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 3354605697542811248, guid: eb7b63cb7604e884897c7ace1a02e5bc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1899,6 +1902,10 @@ PrefabInstance:
     - target: {fileID: 3354605697542811248, guid: eb7b63cb7604e884897c7ace1a02e5bc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3354605697542811248, guid: eb7b63cb7604e884897c7ace1a02e5bc, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5165538313011059060, guid: eb7b63cb7604e884897c7ace1a02e5bc, type: 3}
       propertyPath: m_Name
@@ -3563,15 +3570,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3354605697542811248, guid: eb7b63cb7604e884897c7ace1a02e5bc, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 3354605697542811248, guid: eb7b63cb7604e884897c7ace1a02e5bc, type: 3}
       propertyPath: m_LocalScale.y
-      value: 2.75
+      value: 1.9250002
       objectReference: {fileID: 0}
     - target: {fileID: 3354605697542811248, guid: eb7b63cb7604e884897c7ace1a02e5bc, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 3354605697542811248, guid: eb7b63cb7604e884897c7ace1a02e5bc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3612,6 +3619,10 @@ PrefabInstance:
     - target: {fileID: 3354605697542811248, guid: eb7b63cb7604e884897c7ace1a02e5bc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3354605697542811248, guid: eb7b63cb7604e884897c7ace1a02e5bc, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5165538313011059060, guid: eb7b63cb7604e884897c7ace1a02e5bc, type: 3}
       propertyPath: m_Name
@@ -4917,6 +4928,11 @@ MonoBehaviour:
   topBound: 3
   bottomBound: -3
   currentAnchor: 2
+  side: 0
+  sizeTarget: {fileID: 0}
+  applyTeamColor: 1
+  leftColor: {r: 0.2, g: 0.5, b: 1, a: 1}
+  rightColor: {r: 1, g: 0.25, b: 0.25, a: 1}
   ball: {fileID: 126455405}
   aiTrigger: {fileID: 1927781211}
 --- !u!50 &864224755
@@ -5229,6 +5245,10 @@ MonoBehaviour:
   paddleSpeed: 3
   gameMenu: {fileID: 131891852}
   discreteMovements: 0
+  net: {fileID: 0}
+  powerUps: {fileID: 0}
+  powerUpTestKey: 101
+  player2PowerUpTestKey: 303
 --- !u!4 &895770465
 Transform:
   m_ObjectHideFlags: 0
@@ -6199,15 +6219,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3354605697542811248, guid: eb7b63cb7604e884897c7ace1a02e5bc, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 3354605697542811248, guid: eb7b63cb7604e884897c7ace1a02e5bc, type: 3}
       propertyPath: m_LocalScale.y
-      value: 2.75
+      value: 1.9250002
       objectReference: {fileID: 0}
     - target: {fileID: 3354605697542811248, guid: eb7b63cb7604e884897c7ace1a02e5bc, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 3354605697542811248, guid: eb7b63cb7604e884897c7ace1a02e5bc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6248,6 +6268,10 @@ PrefabInstance:
     - target: {fileID: 3354605697542811248, guid: eb7b63cb7604e884897c7ace1a02e5bc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3354605697542811248, guid: eb7b63cb7604e884897c7ace1a02e5bc, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5165538313011059060, guid: eb7b63cb7604e884897c7ace1a02e5bc, type: 3}
       propertyPath: m_Name
@@ -7775,6 +7799,11 @@ MonoBehaviour:
   topBound: 3
   bottomBound: -3
   currentAnchor: 2
+  side: 0
+  sizeTarget: {fileID: 0}
+  applyTeamColor: 1
+  leftColor: {r: 0.2, g: 0.5, b: 1, a: 1}
+  rightColor: {r: 1, g: 0.25, b: 0.25, a: 1}
 --- !u!50 &1340675773
 Rigidbody2D:
   serializedVersion: 4
