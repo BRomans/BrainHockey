@@ -432,4 +432,6 @@ public class SSVEPController : StimControllerBase
         else frameClockStart += lag / (double)refreshRate; // accept the delay, don't count it again
         lagFrames = 0;
     }
+    
+    public bool IsApplicationRunning { get { return isApplication; } }
 }

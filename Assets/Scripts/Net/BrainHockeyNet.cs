@@ -153,6 +153,10 @@ public class BrainHockeyNet : MonoBehaviour
 
     private void SetInferenceAll(bool on)
     {
+        Debug.Log($"[BrainHockeyNet] SetInferenceAll({on}) state={CurrentState} isClient={IsClient} hasPeer={HasPeer} " +
+                  $"cortex={(cortex != null ? cortex.name : "NULL")} running={(cortex != null && cortex.IsInferenceRunning)}");
+        if (UnityEngine.EventSystems.EventSystem.current != null)
+            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
         if (IsClient) { Debug.Log("[BrainHockeyNet] Only the host can start/stop inference"); return; }
         if (cortex != null) { if (on) cortex.StartInference(); else cortex.StopInference(); }
         SendBci(on ? BciCommand.StartInference : BciCommand.StopInference);

@@ -17,7 +17,14 @@ public class CortexSystem : MonoBehaviour
     public UnityEvent<double[], double> OnQualityReceived;
     public UnityEvent<InferenceResult> OnInferenceReceived;
     public Queue<Action> EventsQueue;
-    public bool IsInferenceRunning { get; private set; }
+    public bool IsInferenceRunning
+    {
+        get
+        {
+            var s = (Controllers != null && Controllers.Length > 0) ? ActiveController as SSVEPController : null;
+            return s != null && s.IsApplicationRunning;
+        }
+    }
     public StimControllerBase ActiveController
     {
         get
@@ -159,18 +166,16 @@ public class CortexSystem : MonoBehaviour
     public void StopTraining()   { ActiveController.StopTraining(); }
     public void StartInference()
     {
-        if (IsInferenceRunning) return;
         var c = ActiveController;
-        if (c == null) return;
+        if (c == null || IsInferenceRunning) return;
         c.StartInference();
-        IsInferenceRunning = true;
     }
+
     public void StopInference()
     {
-        if (!IsInferenceRunning) return;
         var c = ActiveController;
-        if (c != null) c.StopInference();
-        IsInferenceRunning = false;
+        if (c == null || !IsInferenceRunning) return;
+        c.StopInference();
     }
 
 }
