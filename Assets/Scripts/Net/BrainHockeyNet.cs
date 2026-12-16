@@ -87,6 +87,7 @@ public class BrainHockeyNet : MonoBehaviour
     private string remoteName = "";
     private string connectingTo = "";
     private string localIp = "";
+    private string lastConnectError = "";
 
     private readonly Snapshot outSnapshot = new Snapshot();
     private readonly Dictionary<int, Disk> replicaBalls = new Dictionary<int, Disk>();
@@ -257,7 +258,7 @@ public class BrainHockeyNet : MonoBehaviour
         if (connectTask.IsCompleted)
         {
             bool ok = connectTask.Status == TaskStatus.RanToCompletion && connectingClient.Connected;
-            if (connectTask.IsFaulted) { var ignored = connectTask.Exception; } // observe the exception
+            if (connectTask.IsFaulted) lastConnectError = connectTask.Exception.GetBaseException().Message;
 
             if (ok)
             {
@@ -273,13 +274,14 @@ public class BrainHockeyNet : MonoBehaviour
         }
         else if (Time.unscaledTime > connectDeadline)
         {
+            lastConnectError = "no answer within 3 s";
             FailConnect();
         }
     }
 
     private void FailConnect()
     {
-        Debug.LogWarning("[BrainHockeyNet] Could not connect to " + connectingTo);
+        Debug.LogWarning("[BrainHockeyNet] Could not connect to " + connectingTo + ": " + lastConnectError);
         if (connectingClient != null) { connectingClient.Close(); connectingClient = null; }
         if (!string.IsNullOrEmpty(manualHostIp)) ConnectToManualIp(); // keep retrying the given IP
         else BeginSearch();
