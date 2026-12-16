@@ -50,6 +50,7 @@ public class BrainHockeyNet : MonoBehaviour
     public Paddle rightPaddle;
     public PowerUpManager powerUps;
     public CortexSystem cortex;
+    private string lastCommand = "";
 
 
     /// <summary>Fired with 1 (left/blue) or 2 (right/red) whenever the side played on this machine changes.</summary>
@@ -154,6 +155,9 @@ public class BrainHockeyNet : MonoBehaviour
 
     private void SetInferenceAll(bool on)
     {
+        lastCommand = $"SetInferenceAll({on}) state={CurrentState} isClient={IsClient} hasPeer={HasPeer} " +
+                      $"cortex={(cortex != null ? cortex.name : "NULL")} running={(cortex != null && cortex.IsInferenceRunning)}";
+
         Debug.Log($"[BrainHockeyNet] SetInferenceAll({on}) state={CurrentState} isClient={IsClient} hasPeer={HasPeer} " +
                   $"cortex={(cortex != null ? cortex.name : "NULL")} running={(cortex != null && cortex.IsInferenceRunning)}");
         if (UnityEngine.EventSystems.EventSystem.current != null)
@@ -666,5 +670,7 @@ public class BrainHockeyNet : MonoBehaviour
         var style = new GUIStyle(GUI.skin.label) { fontSize = 16 };
         style.normal.textColor = Color.white;
         GUI.Label(new Rect(12, Screen.height - 32, 900, 28), text, style);
+        GUI.Label(new Rect(12, Screen.height - 56, 1200, 24), lastCommand, style);
+        
     }
 }

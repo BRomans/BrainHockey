@@ -117,7 +117,7 @@ public class PongGame : MonoBehaviour
         if (!Networked && Input.GetKeyDown(player2PowerUpTestKey))
             player2Paddle.GetComponent<Paddle>().SelectTarget(Paddle.PowerUpTargetIndex);
 
-        if (Input.GetKeyDown(KeyCode.Tab) && gameMenu != null && !IsClient)
+        if ((Input.GetKeyDown(KeyCode.Tab)|| (Input.GetKeyDown(KeyCode.Backspace))) && gameMenu != null && !IsClient)
         {
             bool show = !gameMenu.activeSelf;
             SetMenuVisible(show);
